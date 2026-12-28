@@ -6,4 +6,4 @@
 - [x] Reimportar a composição completa, preservando colunas e seções originais.
 - [x] Reorganizar os detalhes conforme o exemplo enviado, incluindo conta e intercorrências.
 - [x] Incluir os 160 pacotes das dez novas planilhas (335 no total, 17 especialidades).
-- [ ] Definir qual total mostrar nos 19 pacotes em que a aba difere da lista da planilha (aguarda resposta do usuário; hoje vale o da aba).
+- [x] Definir o total dos 19 pacotes em que a aba difere da lista da planilha: vale o valor da aba.
