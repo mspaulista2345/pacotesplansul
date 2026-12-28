@@ -33,3 +33,4 @@ use the editor.
 - Use TanStack Start file routes with URL-based search, specialty, sorting and pagination, so catalog views are shareable.
 - Keep the hospital catalog in Lovable Cloud with read-only public access; visitors never write imported records.
 - Read counts and specialty distributions through a security-invoker aggregate and apply list search in the database, so summaries and filtering cover every record.
+- Rebuild catalog rows from the original workbooks with `scripts/import-catalog.py` (it reuses `scripts/import-composition.py`), so a copy of the project with an empty database can be reloaded the same way.
