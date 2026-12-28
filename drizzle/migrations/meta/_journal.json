@@ -1,41 +1,5 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": [
-    {
-      "idx": 0,
-      "version": "7",
-      "when": 1798413222223,
-      "tag": "0000_create_hospital_packages",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1798413238718,
-      "tag": "0001_allow_public_catalog_read",
-      "breakpoints": true
-    },
-    {
-      "idx": 2,
-      "version": "7",
-      "when": 1798413275392,
-      "tag": "0002_catalog_summary",
-      "breakpoints": true
-    },
-    {
-      "idx": 3,
-      "version": "7",
-      "when": 1798416120592,
-      "tag": "0003_structured_package_composition",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1798416241382,
-      "tag": "0004_retire_composition_import",
-      "breakpoints": true
-    }
-  ]
+  "entries": []
 }

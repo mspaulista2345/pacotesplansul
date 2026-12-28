@@ -1,3 +1,0 @@
-CREATE FUNCTION public.hospital_catalog_summary() RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path = public AS $$ SELECT jsonb_build_object('total',count(*),'specialties',count(distinct specialty),'files',count(distinct source_file),'average',round(avg(total_value),2),'groups',(SELECT jsonb_agg(t) FROM (SELECT specialty,count(*) AS count FROM public.hospital_packages GROUP BY specialty ORDER BY count(*) DESC,specialty) t)) FROM public.hospital_packages $$;
-REVOKE EXECUTE ON FUNCTION public.hospital_catalog_summary() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.hospital_catalog_summary() TO anon,authenticated,service_role;
