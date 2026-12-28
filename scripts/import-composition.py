@@ -13,12 +13,14 @@ def cell_data(c):
   return {'value':round(v,8),'kind':'money' if 'R$' in c.number_format else 'number'}
  return {'value':text(v),'kind':'text'}
 
-def extract(s):
- sections=[]; current=None; financial=None
- for row in s.iter_rows(min_row=6):
+def extract(s,start=6):
+ sections=[]; current=None; financial=None;left=0
+ for row in s.iter_rows(min_row=start):
   cells=[c for c in row if c.value is not None]
   if not cells:continue
-  if 'SEGMENTO DA CONTA' in text(row[0].value):financial=row[0].row;break
+  # The account table normally starts in column A, but some sheets shift it to the right.
+  start_cell=next((i for i,c in enumerate(row) if 'SEGMENTO DA CONTA' in text(c.value)),None)
+  if start_cell is not None:financial=row[0].row;left=start_cell;break
   if len(cells)==1 and cells[0].font.bold:
    current={'title':text(cells[0].value).rstrip(':'),'rows':[],'notes':[]}
    sections.append(current)
@@ -32,16 +34,20 @@ def extract(s):
  account=None;incidents=None
  if financial:
   top=list(s.iter_rows(min_row=financial,max_row=financial))[0]
-  account={'title':'Segmento da conta','headers':['Segmento da conta',text(top[1].value) or 'Valor'],'rows':[]}
-  right=[c for c in top[4:] if c.value is not None]
+  account={'title':'Segmento da conta','headers':['Segmento da conta',text(top[left+1].value) or 'Valor'],'rows':[]}
+  right=[c for c in top[left+4:] if c.value is not None]
   if right:incidents={'title':text(right[0].value),'headers':[],'rows':[]}
   for row in s.iter_rows(min_row=financial+1):
-   if row[0].value is not None:
-    account['rows'].append({'label':text(row[0].value),'amount':cell_data(row[1]),'emphasis':bool(row[0].font.bold)})
-   vals=[cell_data(c) for c in row[4:] if c.value is not None]
-   if vals and incidents is not None:
+   if row[left].value is not None:
+    account['rows'].append({'label':text(row[left].value),'amount':cell_data(row[left+1]),'emphasis':bool(row[left].font.bold)})
+   vals=[cell_data(c) for c in row[left+4:] if c.value is not None]
+   # Some sheets place the incidents title one row below the account title.
+   if vals and incidents is None:
+    if 'TABELA' in str(vals[0]['value']).upper():incidents={'title':vals[0]['value'],'headers':[],'rows':[]}
+    continue
+   if vals:
     if not incidents['headers']:
-     incidents['headers']=[text(c.value) for c in row[4:] if c.value is not None]
+     incidents['headers']=[text(c.value) for c in row[left+4:] if c.value is not None]
     else: incidents['rows'].append(vals)
  return {'sections':sections,'account':account,'incidents':incidents}
 
