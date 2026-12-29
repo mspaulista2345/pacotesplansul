@@ -1,5 +1,6 @@
 """Build the full catalog CSV (packages + composition) from the original workbooks; never modifies uploads."""
-import argparse,csv,glob,importlib.util,json,re,unicodedata,warnings
+import argparse,csv,glob,importlib.util,json,re,sys,unicodedata,warnings
+sys.dont_write_bytecode=True
 from pathlib import Path
 import openpyxl
 warnings.filterwarnings('ignore',category=UserWarning)
