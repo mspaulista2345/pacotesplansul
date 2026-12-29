@@ -4,9 +4,11 @@ export function PackageComposition({ data }: { data: unknown }) {
   const parsed = compositionSchema.safeParse(data);
   if (!parsed.success) return <p className="composition-unavailable">A composição completa deste pacote não está disponível.</p>;
   const composition = parsed.data;
+  // "COMPOSIÇÃO DO VALOR" é só a faixa acima das seções em algumas abas, sem conteúdo próprio.
+  const sections = composition.sections.filter(s => s.title !== 'COMPOSIÇÃO DO VALOR' || s.rows.length > 0 || s.notes.length > 0);
   return <div className="package-composition">
     <div className="composition-intro"><ClipboardList size={18}/><div><h2>Composição completa do pacote</h2><p>Seções e valores organizados conforme a planilha original.</p></div></div>
-    {composition.sections.map((section, index) => {
+    {sections.map((section, index) => {
       const columns = sectionColumns(section.rows);
       const headers = section.rows.filter(r => r.header);
       const body = section.rows.filter(r => !r.header);
